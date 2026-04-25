@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Tax Clinic — Stress-Free Income Tax Filing in Canada</title>
+<meta name="description" content="Maximize your refund with Your Tax Clinic. Expert income tax filing for individuals, students, retirees, self-employed, and small businesses." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-950: #07251c;
+    --green-900: #0d3528;
+    --green-800: #114633;
+    --green-600: #16855e;
+    --green-500: #1aa164;
+    --green-400: #34c98a;
+    --green-300: #6ee7b7;
+    --green-100: #d1fae5;
+    --green-50:  #ecfdf5;
+    --ink:       #0c1714;
+    --slate:     #45554f;
+    --muted:     #6e7e78;
+    --line:      #e6ece9;
+    --bg:        #ffffff;
+    --bg-soft:   #f6faf7;
+    --shadow-md: 0 10px 30px rgba(7,37,28,.10), 0 2px 6px rgba(7,37,28,.05);
+    --radius:    18px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: var(--ink);
+    letter-spacing: -0.025em;
+    margin: 0 0 .5em;
+    line-height: 1.12;
+  }
+  p { margin: 0 0 1em; color: var(--slate); }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 26px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--green-400);
+    color: var(--green-950);
+    box-shadow: 0 8px 22px rgba(52,201,138,.35);
+  }
+  .btn-primary:hover { background: var(--green-300); transform: translateY(-1px); }
+  .btn-light {
+    background: #fff;
+    color: var(--green-900);
+  }
+  .btn-light:hover { background: var(--green-50); }
+  .btn-outline-light {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255,255,255,.35);
+  }
+  .btn-outline-light:hover { border-color:#fff; background: rgba(255,255,255,.06); }
+  .btn-ghost {
+    background: transparent; color: var(--ink); border-color: var(--line);
+  }
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  /* ---------- HERO (full bleed) ---------- */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(900px 460px at 85% 20%, rgba(120,160,255,.16), transparent 60%),
+      radial-gradient(800px 500px at 10% 90%, rgba(110,231,183,.10), transparent 60%),
+      linear-gradient(160deg, rgba(10,18,48,.92) 0%, rgba(17,26,68,.86) 45%, rgba(26,37,87,.78) 100%),
+      url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+    color: #fff;
+    overflow: hidden;
+    padding: 25px 0 265px;
+  }
+  .hero::before {
+    /* subtle grid texture */
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at top, #000 30%, transparent 75%);
+    pointer-events: none;
+  }
+  .hero::after {
+    /* glow ball top-right */
+    content:"";
+    position: absolute; top: -260px; right: -200px;
+    width: 720px; height: 720px;
+    background: radial-gradient(circle, rgba(110,231,183,.22), transparent 60%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* Header inside hero, transparent */
+  header.site {
+    position: relative;
+    z-index: 5;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    color: #fff;
+    font-size: 19px;
+  }
+  .brand-mark {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--green-400), var(--green-600));
+    display: grid; place-items: center;
+    color: #fff; font-weight: 800; font-size: 16px;
+    box-shadow: 0 6px 16px rgba(52,201,138,.45);
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,.78);
+    font-weight: 500; font-size: 15px;
+    transition: color .15s ease;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta { display: flex; align-items: center; gap: 14px; }
+  .nav-cta .phone {
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .nav-cta .phone svg { color: var(--green-300); }
+
+  @media (max-width: 880px) {
+    .nav-links { display: none; }
+    .nav-cta .phone { display: none; }
+  }
+
+  /* Hero content full width */
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 14px 0 20px;
+  }
+  .pill-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 999px;
+    font-size: 13px;
+    color: rgba(255,255,255,.85);
+    font-weight: 500;
+    backdrop-filter: blur(6px);
+  }
+  .pill-dark .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green-300);
+    box-shadow: 0 0 0 4px rgba(110,231,183,.2);
+  }
+  .hero h1 {
+    color: #fff;
+    font-size: clamp(40px, 6.4vw, 84px);
+    font-weight: 800;
+    margin: 16px auto 18px;
+    max-width: 980px;
+    text-shadow: 0 2px 24px rgba(0,0,0,.25);
+  }
+  .hero h1 .accent {
+    background: linear-gradient(120deg, #6ee7b7 10%, #34c98a 60%, #6ee7b7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-style: italic;
+    font-weight: 800;
+  }
+  .hero p.lede {
+    color: rgba(255,255,255,.78);
+    font-size: 19px;
+    max-width: 720px;
+    margin: 0 auto 32px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin: 44px 0 0;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,.14);
+  }
+  .hero-stats .stat strong {
+    display: block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .hero-stats .stat strong .em {
+    background: linear-gradient(120deg, #6ee7b7, #34c98a);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-stats .stat span {
+    color: rgba(255,255,255,.6);
+    font-size: 13px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 760px) {
+    .hero-stats { grid-template-columns: repeat(2,1fr); gap: 28px; }
+  }
+
+  /* Floating hero chips (decorative) */
+  .hero-chip {
+    position: absolute;
+    z-index: 2;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.14);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    padding: 14px 18px;
+    color: #fff;
+    font-size: 13px;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+  }
+  .hero-chip .ic {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: rgba(110,231,183,.18);
+    color: var(--green-300);
+    display: grid; place-items: center;
+  }
+  .hero-chip strong {
+    display: block; color: #fff; font-weight: 700; font-size: 14px;
+  }
+  .hero-chip span { color: rgba(255,255,255,.65); font-size: 12px; }
+  .chip-1 { top: 130px; left: 4%; }
+  .chip-2 { top: 280px; right: 5%; }
+  .chip-3 { bottom: 180px; left: 8%; }
+  @media (max-width: 1100px) {
+    .hero-chip { display: none; }
+  }
+
+  /* ---------- Section base ---------- */
+  section { padding: 100px 0; }
+  .section-head {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 60px;
+  }
+  .eyebrow {
+    display: inline-block;
+    color: var(--green-600);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .section-head h2 {
+    font-size: clamp(30px, 3.8vw, 46px);
+  }
+  .section-head h2 em {
+    font-style: italic;
+    color: var(--green-600);
+    font-weight: 800;
+  }
+  .section-head p {
+    color: var(--slate);
+    font-size: 17px;
+  }
+
+  /* ---------- Services ---------- */
+  .services { background: var(--bg); }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .svc {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .svc:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: #d2e6dd;
+  }
+  .svc .ic {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--green-50), #fff);
+    border: 1px solid #d6ede2;
+    color: var(--green-600);
+    display: grid; place-items: center;
+    margin-bottom: 22px;
+  }
+  .svc h3 { font-size: 21px; margin-bottom: 8px; }
+  .svc p { font-size: 15px; margin-bottom: 16px; }
+  .svc ul {
+    margin: 0; padding: 0; list-style: none;
+    color: var(--slate); font-size: 14px;
+  }
+  .svc ul li {
+    display: flex; gap: 10px; align-items: center;
+    padding: 5px 0;
+  }
+  .svc ul li::before {
+    content: "";
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green-500);
+    flex-shrink: 0;
+  }
+  @media (max-width: 920px) { .service-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 600px) { .service-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Why Us ---------- */
+  .why { background: var(--bg-soft); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .why-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  .why-item {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .why-item .ic {
+    width: 42px; height: 42px;
+    border-radius: 11px;
+    background: var(--green-50); color: var(--green-600);
+    display: grid; place-items: center;
+    margin-bottom: 14px;
+  }
+  .why-item h4 { font-size: 16px; margin-bottom: 6px; }
+  .why-item p { font-size: 14px; margin: 0; color: var(--slate); }
+
+  .why-stat {
+    background: linear-gradient(160deg, #0a1230, #111a44 70%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 42px;
+    position: relative;
+    overflow: hidden;
+  }
+  .why-stat::after{
+    content:"";
+    position:absolute; right:-100px; bottom:-100px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(120,160,255,.30), transparent 60%);
+    border-radius: 50%;
+  }
+  .why-stat .big {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 80px; font-weight: 800; line-height: 1;
+    background: linear-gradient(120deg, #fff, #6ee7b7);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .why-stat p { color: rgba(255,255,255,.85); margin-top: 12px; }
+  .why-stat .small {
+    margin-top: 30px;
+    display: flex; gap: 30px; flex-wrap: wrap;
+  }
+  .why-stat .small div strong {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 22px; color: #fff; display: block;
+  }
+  .why-stat .small div span {
+    font-size: 13px; color: rgba(255,255,255,.7);
+  }
+  @media (max-width: 920px) {
+    .why-grid { grid-template-columns: 1fr; }
+    .why-list { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .why-list { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- How It Works ---------- */
+  .how { background: var(--bg); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  .step {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px;
+    position: relative;
+  }
+  .step .num {
+    width: 46px; height: 46px; border-radius: 13px;
+    background: linear-gradient(135deg, var(--green-400), var(--green-600));
+    color: #fff;
+    display: grid; place-items: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800; font-size: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 18px rgba(26,161,100,.30);
+  }
+  .step h4 { font-size: 18px; margin-bottom: 6px; }
+  .step p { font-size: 14px; margin: 0; }
+  @media (max-width: 980px) { .steps { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+  /* ---------- CTA ---------- */
+  .cta { padding: 0 0 100px; }
+  .cta-card {
+    background:
+      radial-gradient(700px 380px at 90% 20%, rgba(120,160,255,.22), transparent 60%),
+      linear-gradient(135deg, #0a1230 0%, #111a44 50%, #1a2557 100%);
+    border-radius: 26px;
+    padding: 70px 50px;
+    color: #fff;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-card h2 {
+    color: #fff;
+    font-size: clamp(30px, 3.8vw, 46px);
+    margin-bottom: 16px;
+  }
+  .cta-card p {
+    color: rgba(255,255,255,.85);
+    font-size: 18px; max-width: 640px; margin: 0 auto 30px;
+  }
+  .cta-actions {
+    display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+  }
+
+  /* ---------- Footer ---------- */
+  footer.site {
+    background-color: #0a1230;
+    color: #c5cbe0;
+    padding: 70px 0 32px;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 48px;
+  }
+  .foot-grid h5 {
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    margin-bottom: 18px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .foot-grid p, .foot-grid a {
+    color: #9aa3c2;
+    font-size: 14px;
+    line-height: 1.95;
+  }
+  .foot-grid a:hover { color: #fff; }
+  .foot-grid .brand { color: #fff; margin-bottom: 14px; }
+  .foot-bottom {
+    margin-top: 56px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    display: flex; justify-content: space-between; gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #7d83a3;
+  }
+  @media (max-width: 800px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 460px) { .foot-grid { grid-template-columns: 1fr; } }
+
+  .icon-sm { width: 18px; height: 18px; }
+</style>
+</head>
+<body>
+
+<!-- ============ FULL-WIDTH HERO ============ -->
+<section class="hero">
+
+  <!-- Header (transparent on hero) -->
+  <header class="site">
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="Your Tax Clinic home">
+        <span class="brand-mark">Y</span>
+        Your Tax Clinic
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#how">How It Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:6476188264" class="phone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          647-618-8264
+        </a>
+        <a href="#contact" class="btn btn-primary">Book Appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating decorative chips -->
+  <div class="hero-chip chip-1" aria-hidden="true">
+    <div class="ic">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div>
+      <strong>Filed in 24 hrs</strong>
+      <span>EFILE direct to CRA</span>
+    </div>
+  </div>
+
+  <div class="hero-chip chip-2" aria-hidden="true">
+    <div class="ic">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6"/></svg>
+    </div>
+    <div>
+      <strong>+$2,847 refund</strong>
+      <span>Average client this year</span>
+    </div>
+  </div>
+
+  <div class="hero-chip chip-3" aria-hidden="true">
+    <div class="ic">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/></svg>
+    </div>
+    <div>
+      <strong>CRA Certified</strong>
+      <span>Bank-grade security</span>
+    </div>
+  </div>
+
+  <!-- Hero content -->
+  <div class="container hero-inner">
+    <span class="pill-dark"><span class="dot"></span> 2025 Tax Season — Now Booking Appointments</span>
+
+    <h1>Stress-free tax filing,<br>built for <span class="accent">every Canadian.</span></h1>
+
+    <p class="lede">From students and retirees to self-employed professionals and small business owners — we file your income taxes accurately, quickly, and fully optimized for your maximum refund.</p>
+
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">
+        Book a Free Consultation
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+      <a href="#services" class="btn btn-outline-light">View Services</a>
+    </div>
+
+    <!-- Stats row inside hero -->
+    <div class="hero-stats">
+      <div class="stat">
+        <strong><span class="em">2,500+</span></strong>
+        <span>Returns Filed</span>
+      </div>
+      <div class="stat">
+        <strong><span class="em">$2.1M+</span></strong>
+        <span>Refunds Delivered</span>
+      </div>
+      <div class="stat">
+        <strong><span class="em">4.9★</span></strong>
+        <span>Client Rating</span>
+      </div>
+      <div class="stat">
+        <strong><span class="em">15+ yrs</span></strong>
+        <span>Tax Experience</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Our Services</span>
+      <h2>Tax filing tailored to <em>your</em> situation</h2>
+      <p>Whether you're a first-time filer or running a small business, we have the expertise to handle your return with precision and care.</p>
+    </div>
+
+    <div class="service-grid">
+
+      <div class="svc">
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Individuals & Families</h3>
+        <p>Personal tax returns done right — claim every credit and deduction you're entitled to.</p>
+        <ul>
+          <li>T4, T5, RRSP & TFSA</li>
+          <li>Family & dependent credits</li>
+          <li>Childcare & medical expenses</li>
+        </ul>
+      </div>
+
+      <div class="svc">
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <h3>Students</h3>
+        <p>Maximize tuition credits, transfers, and education-related deductions — even with little or no income.</p>
+        <ul>
+          <li>T2202 tuition credits</li>
+          <li>Moving expenses & rent</li>
+          <li>Carry-forward planning</li>
+        </ul>
+      </div>
+
+      <div class="svc">
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6"/></svg>
+        </div>
+        <h3>Retirees & Seniors</h3>
+        <p>Optimize pension splitting, OAS, CPP, and age-related credits for the lowest possible tax bill.</p>
+        <ul>
+          <li>Pension income splitting</li>
+          <li>OAS, CPP & RRIF reporting</li>
+          <li>Age & disability credits</li>
+        </ul>
+      </div>
+
+      <div class="svc">
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <h3>Self-Employed</h3>
+        <p>Comprehensive returns for freelancers, gig workers, and contractors — including HST/GST filing.</p>
+        <ul>
+          <li>Business expense claims</li>
+          <li>Home office & vehicle</li>
+          <li>HST/GST returns</li>
+        </ul>
+      </div>
+
+      <div class="svc">
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+        </div>
+        <h3>Small Business</h3>
+        <p>End-to-end tax services for incorporated and unincorporated businesses, including bookkeeping support.</p>
+        <ul>
+          <li>T2 corporate returns</li>
+          <li>Payroll & T4/T5 slips</li>
+          <li>Year-round advisory</li>
+        </ul>
+      </div>
+
+      <div class="svc">
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Newcomers & First Filers</h3>
+        <p>New to Canada or filing for the first time? We'll guide you through every step with patience and clarity.</p>
+        <ul>
+          <li>First-time filer support</li>
+          <li>SIN, GST/HST credits</li>
+          <li>Multilingual assistance</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY US ============ -->
+<section id="why" class="why">
+  <div class="container why-grid">
+    <div>
+      <span class="eyebrow">Why Choose Us</span>
+      <h2>Trusted experts. Real refunds. Zero stress.</h2>
+      <p>We treat every return like it's our own — careful attention, honest advice, and a clear focus on getting you the best possible outcome, every single time.</p>
+
+      <div class="why-list" style="margin-top:26px;">
+        <div class="why-item">
+          <div class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/></svg>
+          </div>
+          <h4>CRA-Certified</h4>
+          <p>EFILE-authorized for fast, secure electronic filing directly with the CRA.</p>
+        </div>
+        <div class="why-item">
+          <div class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6"/></svg>
+          </div>
+          <h4>Maximum Refund</h4>
+          <p>We dig deep to find every credit and deduction so you keep more of your money.</p>
+        </div>
+        <div class="why-item">
+          <div class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h4>Quick Turnaround</h4>
+          <p>Most returns are reviewed and filed within 24–48 hours of receiving your documents.</p>
+        </div>
+        <div class="why-item">
+          <div class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h4>100% Confidential</h4>
+          <p>Your data is encrypted and protected with bank-grade security every step of the way.</p>
+        </div>
+        <div class="why-item">
+          <div class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h4>Real Human Support</h4>
+          <p>Talk to a real tax professional — not a bot. Year-round questions welcome.</p>
+        </div>
+        <div class="why-item">
+          <div class="ic">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg>
+          </div>
+          <h4>Transparent Pricing</h4>
+          <p>Flat, upfront fees. No surprise charges, no hidden costs — ever.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-stat">
+      <div class="big">98%</div>
+      <p>Of our clients return year after year — because we get them their best refund and treat them like family.</p>
+      <div class="small">
+        <div>
+          <strong>$2.1M+</strong>
+          <span>Refunds delivered last year</span>
+        </div>
+        <div>
+          <strong>15+ yrs</strong>
+          <span>Combined tax experience</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how" class="how">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How It Works</span>
+      <h2>Simple. Fast. Done in <em>4 steps</em>.</h2>
+      <p>From first contact to direct deposit — we make tax filing painless and predictable.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Book Your Spot</h4>
+        <p>Call, email, or use our online form to schedule a quick consultation that fits your schedule.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>Send Your Docs</h4>
+        <p>Upload securely or drop off your slips and receipts. We'll let you know if anything's missing.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>We File for You</h4>
+        <p>Our experts review every detail, optimize your return, and EFILE directly to the CRA.</p>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <h4>Get Your Refund</h4>
+        <p>Sit back as your refund is deposited — typically within 8–14 business days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section id="contact" class="cta">
+  <div class="container">
+    <div class="cta-card">
+      <h2>Ready to file your taxes the easy way?</h2>
+      <p>Book a free consultation today — call us, email us, or visit our website. We're here to help every step of the way.</p>
+      <div class="cta-actions">
+        <a href="tel:6476188264" class="btn btn-light">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call 647-618-8264
+        </a>
+        <a href="mailto:info@yourtaxclinic.ca" class="btn btn-outline-light">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          info@yourtaxclinic.ca
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">
+          <span class="brand-mark">Y</span>
+          Your Tax Clinic
+        </div>
+        <p>Reliable, professional tax filing services for individuals, students, retirees, self-employed, and small businesses across Canada.</p>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <p>
+          <a href="#services">Personal Tax</a><br>
+          <a href="#services">Student Tax</a><br>
+          <a href="#services">Self-Employed</a><br>
+          <a href="#services">Small Business</a><br>
+          <a href="#services">Newcomers</a>
+        </p>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <p>
+          <a href="#why">Why Us</a><br>
+          <a href="#how">How It Works</a><br>
+          <a href="#contact">Contact</a>
+        </p>
+      </div>
+      <div>
+        <h5>Get In Touch</h5>
+        <p>
+          <a href="tel:6476188264">647-618-8264</a><br>
+          <a href="mailto:info@yourtaxclinic.ca">info@yourtaxclinic.ca</a><br>
+          <a href="https://www.yourtaxclinic.ca" target="_blank" rel="noopener">www.yourtaxclinic.ca</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Your Tax Clinic. All rights reserved.</span>
+      <span>Built with care · CRA EFILE Authorized</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
